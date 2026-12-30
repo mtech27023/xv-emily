@@ -164,7 +164,7 @@
     background:linear-gradient(135deg,#fff,var(--dorado),var(--rosa));-webkit-background-clip:text;background-clip:text;color:transparent}
   .inicio-nombre{font-family:'Great Vibes',cursive;font-size:3.6rem;margin-top:-8px;text-shadow:0 0 25px rgba(140,175,255,.7)}
   .abrir{border:0;cursor:pointer;font-family:inherit;font-size:1rem;padding:16px 34px;margin-top:26px;animation:late 1.6s ease-in-out infinite}
-  .abrir:disabled{animation:none;opacity:.75;cursor:default}
+  .abrir:disabled{pointer-events:none;animation:none;opacity:.75;cursor:default}
   .sobre small{display:block;margin-top:14px;opacity:.6;font-size:.75rem;letter-spacing:.1em}
 
   /* ---------- BOTÓN DE MÚSICA ---------- */
@@ -267,7 +267,7 @@
     <div class="inicio-xv">XV</div>
     <div class="inicio-nombre">Emily</div>
     <button class="btn abrir" id="abrir">♫ &nbsp;Abrir invitación</button>
-    <small>Sube el volumen 🔊</small>
+    <small>Toca la pantalla y sube el volumen 🔊</small>
   </div>
 </div>
 
@@ -567,16 +567,17 @@ cForm.addEventListener('submit', async e=>{
 });
 
 /* ===== Música: Moonlight =====
-   1) Si existe musica.mp3 junto a esta página, suena esa: arranca al tocar "Abrir invitación", también en iPhone y Android.
-   2) Si no existe, usa el video oficial de YouTube. Los celulares pueden bloquearlo: entonces aparece el video para tocarlo. */
+   1) Si existe musica.mp3 junto a esta página, suena esa: es la forma más segura en iPhone y Android.
+   2) Si no existe, usa el video oficial de YouTube. Los celulares pueden bloquearlo: entonces aparece el video para tocarlo.
+   Al cargar intenta sonar y abrir la invitación sola. Si el navegador bloquea el sonido, basta un toque en cualquier parte. */
 const VIDEO_ID = 'JC7826DhCjY', ARCHIVO_MUSICA = 'musica.mp3';
 const mBtn = document.getElementById('musicaBtn'), audio = document.getElementById('audio'), ytCaja = document.getElementById('ytCaja');
 let player = null, listo = false, quiereSonar = false, modo = 'audio', espera = 0;
 const pintaMusica = suena => mBtn.classList.toggle('sonando', suena);
 audio.volume = .7; audio.src = ARCHIVO_MUSICA;
-audio.addEventListener('playing', ()=>pintaMusica(true));
+audio.addEventListener('playing', ()=>{ pintaMusica(true); abrirSola(); });
 audio.addEventListener('pause', ()=>pintaMusica(false));
-fetch(ARCHIVO_MUSICA, {method:'HEAD'}).then(r=>{ if(!r.ok || !/audio|octet/.test(r.headers.get('content-type')||'')) usarYT(); else { audio.preload='auto'; botonListo(); } }).catch(botonListo);
+fetch(ARCHIVO_MUSICA, {method:'HEAD'}).then(r=>{ if(!r.ok || !/audio|octet/.test(r.headers.get('content-type')||'')) usarYT(); else { audio.preload='auto'; botonListo(); if(!document.hidden) audio.play().catch(()=>{}); } }).catch(botonListo);
 
 // El celular solo deja sonar la canción en el momento del toque: el botón se activa cuando ya está lista (máximo 5 segundos)
 const bAbrir = document.getElementById('abrir'), textoAbrir = bAbrir.innerHTML;
@@ -597,9 +598,9 @@ window.onYouTubeIframeAPIReady = ()=>{
     width: '100%', height: 200, videoId: VIDEO_ID,
     playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: VIDEO_ID, playsinline: 1, rel: 0 },
     events: {
-      onReady: ()=>{ listo = true; botonListo(); player.setVolume(70); if(quiereSonar){ player.playVideo(); vigilaYT(); } },
+      onReady: ()=>{ listo = true; botonListo(); player.setVolume(70); if(quiereSonar) vigilaYT(); if(quiereSonar || !document.hidden) player.playVideo(); },
       onStateChange: e=>{ const suena = e.data === YT.PlayerState.PLAYING; pintaMusica(suena);
-        if(suena){ quiereSonar = true; clearTimeout(espera); setTimeout(()=>ytCaja.classList.remove('ver'), 900); } }
+        if(suena){ quiereSonar = true; abrirSola(); clearTimeout(espera); setTimeout(()=>ytCaja.classList.remove('ver'), 900); } }
     }
   });
 };
@@ -618,13 +619,17 @@ mBtn.addEventListener('click', ()=>{ (modo === 'yt' ? suenaYT() : !audio.paused)
 
 /* ===== Pantalla de inicio ===== */
 document.body.classList.add('cerrado');
-document.getElementById('abrir').addEventListener('click', ()=>{
-  reproducir();
+function abrirInvitacion(){
+  if(!document.body.classList.contains('cerrado')) return;
   document.getElementById('inicio').classList.add('fuera');
   document.body.classList.remove('cerrado');
   mBtn.classList.add('visible');
   scrollTo(0,0);
-});
+}
+// La canción ya suena sin que nadie toque: deja ver la portada un momento y abre
+function abrirSola(){ if(document.body.classList.contains('cerrado')) setTimeout(abrirInvitacion, 1800); }
+// Un toque en cualquier parte de la portada también abre y reproduce
+document.getElementById('inicio').addEventListener('click', ()=>{ reproducir(); abrirInvitacion(); });
 
 /* ===== Visor de fotos ===== */
 const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbTxt = lb.querySelector('p');
