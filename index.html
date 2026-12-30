@@ -570,12 +570,13 @@ cForm.addEventListener('submit', async e=>{
    1) Si existe musica.mp3 junto a esta página, suena esa: es la forma más segura en iPhone y Android.
    2) Si no existe, usa el video oficial de YouTube. Los celulares pueden bloquearlo: entonces aparece el video para tocarlo.
    Al cargar intenta sonar y abrir la invitación sola. Si el navegador bloquea el sonido, basta un toque en cualquier parte. */
-const VIDEO_ID = 'JC7826DhCjY', ARCHIVO_MUSICA = 'musica.mp3';
+const VIDEO_ID = 'JC7826DhCjY', ARCHIVO_MUSICA = 'musica.mp3', SEGUNDO_INICIO = 34; // la canción empieza en 0:34
 const mBtn = document.getElementById('musicaBtn'), audio = document.getElementById('audio'), ytCaja = document.getElementById('ytCaja');
 let player = null, listo = false, quiereSonar = false, modo = 'audio', espera = 0;
 const pintaMusica = suena => mBtn.classList.toggle('sonando', suena);
 audio.volume = .7; audio.src = ARCHIVO_MUSICA;
 audio.addEventListener('playing', ()=>{ pintaMusica(true); abrirSola(); });
+audio.addEventListener('loadedmetadata', ()=>{ audio.currentTime = SEGUNDO_INICIO; }, {once:true});
 audio.addEventListener('pause', ()=>pintaMusica(false));
 fetch(ARCHIVO_MUSICA, {method:'HEAD'}).then(r=>{ if(!r.ok || !/audio|octet/.test(r.headers.get('content-type')||'')) usarYT(); else { audio.preload='auto'; botonListo(); if(!document.hidden) audio.play().catch(()=>{}); } }).catch(botonListo);
 
@@ -596,7 +597,7 @@ function usarYT(){
 window.onYouTubeIframeAPIReady = ()=>{
   player = new YT.Player('yt', {
     width: '100%', height: 200, videoId: VIDEO_ID,
-    playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: VIDEO_ID, playsinline: 1, rel: 0 },
+    playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: VIDEO_ID, start: SEGUNDO_INICIO, playsinline: 1, rel: 0 },
     events: {
       onReady: ()=>{ listo = true; botonListo(); player.setVolume(70); if(quiereSonar) vigilaYT(); if(quiereSonar || !document.hidden) player.playVideo(); },
       onStateChange: e=>{ const suena = e.data === YT.PlayerState.PLAYING; pintaMusica(suena);
