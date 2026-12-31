@@ -109,6 +109,7 @@
   .marco img.rot{position:absolute;top:50%;left:50%;width:125%;height:80%;transform:translate(-50%,-50%) rotate(90deg)}
   .momento:hover .marco img:not(.rot){transform:scale(1.08)}
   .marco::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(47,75,184,.25));pointer-events:none}
+  @media (max-width:560px){.timeline{gap:30px 12px}.momento{width:calc(50% - 6px);padding:8px 8px 26px}.momento:nth-child(even){margin-top:22px}}
   figcaption{padding:12px 6px 16px;color:#4a5a8a;font-size:.82rem;line-height:1.4}
   figcaption span{display:block;font-family:'Great Vibes',cursive;font-size:1.75rem;color:var(--morado);line-height:1.2}
 
@@ -321,24 +322,30 @@
 
     <div class="capitulo reveal">Capítulo I · <em>Mi llegada</em></div>
     <div class="timeline">
-      <figure class="momento reveal"><div class="marco"><img src="img/foto3.webp" alt="Emily bebé en su bautizo"></div></figure>
-      <figure class="momento reveal"><div class="marco"><img src="img/foto2.jpg" alt="Emily pequeña con vestido de flores" style="object-position:50% 25%"></div></figure>
+      <figure class="momento reveal"><div class="marco"><img loading="lazy" src="img/foto3.webp" alt="Emily bebé en su bautizo"></div></figure>
+      <figure class="momento reveal"><div class="marco"><img loading="lazy" src="img/foto12.png" alt="Emily pequeña con zapatos de tacón" style="object-position:70% 0%"></div></figure>
+      <figure class="momento reveal"><div class="marco"><img loading="lazy" src="img/foto2.jpg" alt="Emily pequeña con vestido de flores" style="object-position:50% 25%"></div></figure>
+      <figure class="momento reveal"><div class="marco"><img loading="lazy" src="img/foto13.webp" alt="Emily pequeña vestida de princesa" style="object-position:50% 55%"></div></figure>
     </div>
 
     <div class="capitulo reveal">Capítulo II · <em>Creciendo feliz</em></div>
     <div class="timeline">
-      <figure class="momento reveal"><div class="marco"><img src="img/foto5.webp" alt="Emily pequeña comiendo pastel" style="object-position:55% 50%"></div></figure>
-      <figure class="momento reveal"><div class="marco"><img src="img/foto1.jpg" alt="Emily pequeña con una paleta" style="object-position:50% 40%"></div></figure>
-      <figure class="momento reveal"><div class="marco"><img class="rot" src="img/foto6.webp" alt="Emily disfrazada de duende navideño"></div></figure>
-      <figure class="momento reveal"><div class="marco"><img class="rot" src="img/foto4.webp" alt="Emily con lentes de sol"></div></figure>
+      <figure class="momento reveal"><div class="marco"><img loading="lazy" src="img/foto5.webp" alt="Emily pequeña comiendo pastel" style="object-position:55% 50%"></div></figure>
+      <figure class="momento reveal"><div class="marco"><img loading="lazy" src="img/foto1.jpg" alt="Emily pequeña con una paleta" style="object-position:50% 40%"></div></figure>
+      <figure class="momento reveal"><div class="marco"><img loading="lazy" src="img/foto14.webp" alt="Emily vestida de ángel" style="object-position:50% 35%"></div></figure>
+      <figure class="momento reveal"><div class="marco"><img loading="lazy" src="img/foto15.webp" alt="Emily disfrazada de duende navideño" style="object-position:50% 25%"></div></figure>
+      <figure class="momento reveal"><div class="marco"><img class="rot" loading="lazy" src="img/foto4.webp" alt="Emily con lentes de sol"></div></figure>
+      <figure class="momento reveal"><div class="marco"><img loading="lazy" src="img/foto16.webp" alt="Emily disfrazada de superheroína en un inflable" style="object-position:50% 35%"></div></figure>
     </div>
 
     <div class="capitulo reveal">Capítulo III · <em>Lista para brillar</em></div>
     <div class="timeline">
-      <figure class="momento reveal"><div class="marco"><img src="img/foto7.webp" alt="Emily con regalos de cumpleaños" style="object-position:50% 20%"></div></figure>
-      <figure class="momento reveal"><div class="marco"><img src="img/foto8.webp" alt="Emily con su pastel de 14 años" style="object-position:40% 50%"></div></figure>
-      <figure class="momento reveal"><div class="marco"><img src="img/foto9.webp" alt="Emily frente a figuras iluminadas" style="object-position:50% 50%"></div></figure>
-      <figure class="momento reveal"><div class="marco"><img src="img/foto10.webp" alt="Emily junto a un árbol dorado" style="object-position:50% 45%"></div></figure>
+      <figure class="momento reveal"><div class="marco"><img loading="lazy" src="img/foto7.webp" alt="Emily con regalos de cumpleaños" style="object-position:50% 20%"></div></figure>
+      <figure class="momento reveal"><div class="marco"><img loading="lazy" src="img/foto17.webp" alt="Emily con betún en la cara junto a su pastel" style="object-position:55% 50%"></div></figure>
+      <figure class="momento reveal"><div class="marco"><img loading="lazy" src="img/foto8.webp" alt="Emily con su pastel de 14 años" style="object-position:40% 50%"></div></figure>
+      <figure class="momento reveal"><div class="marco"><img loading="lazy" src="img/foto18.jpg" alt="Emily en una selfie de noche" style="object-position:50% 40%"></div></figure>
+      <figure class="momento reveal"><div class="marco"><img loading="lazy" src="img/foto19.webp" alt="Emily frente a un elefante iluminado" style="object-position:62% 50%"></div></figure>
+      <figure class="momento reveal"><div class="marco"><img loading="lazy" src="img/foto10.webp" alt="Emily junto a un árbol dorado" style="object-position:50% 45%"></div></figure>
     </div>
   </section>
 
@@ -357,7 +364,7 @@
         <div class="lugar">Parroquia de Nuestra Señora de Guadalupe</div>
         <div class="dir">Calle Séptima 437, Col. Guadalupe<br>Morelia, Michoacán</div>
         <a class="btn" target="_blank" rel="noopener"
-           href="https://www.google.com/maps/search/?api=1&query=Parroquia+de+Nuestra+Se%C3%B1ora+de+Guadalupe+Calle+S%C3%A9ptima+437+Colonia+Guadalupe+Morelia">📍 Cómo llegar</a>
+           href="https://www.google.com/maps/search/?api=1&query=Parroquia+Guadalupe+Calle+S%C3%A9ptima+437+Morelia&query_place_id=ChIJtyYn4ZMOLYQRsL2wg28ifOE">📍 Cómo llegar</a>
       </div>
       <div class="evento">
         <div class="icono">🥂</div>
